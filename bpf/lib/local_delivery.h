@@ -1,3 +1,4 @@
+/* This file was not reviewed by a human before submission */
 /* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
 /* Copyright Authors of Cilium */
 
@@ -202,7 +203,7 @@ local_delivery(struct __ctx_buff *ctx, __u32 seclabel, __u32 magic,
 
 	/* Jumps to destination pod's BPF program to enforce ingress policies. */
 	local_delivery_fill_meta(ctx, seclabel, true, use_redirect_peer,
-				 from_host, from_tunnel, false, cluster_id);
+				 from_host, from_tunnel, true, cluster_id);
 	return tail_call_policy(ctx, ep->lxc_id);
 }
 
